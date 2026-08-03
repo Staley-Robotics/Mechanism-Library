@@ -6,7 +6,7 @@ from wpilib import SendableChooser, SmartDashboard
 from commands2 import Command, cmd
 
 # Local Imports
-from subsystems import ExampleSubsystem
+from subsystems import *
 from commands import ExampleCommand
 from util import FalconXboxController
 
@@ -35,6 +35,7 @@ class RobotContainer:
 
         # Declare Subsystems
         sysSample = ExampleSubsystem( 0 )
+        talon_singleArmPivot = TalonFXSingleArmPivot( motor_id=1, encoder_id=2, encoder_offset=0, is_disabled=False )
 
         # Commands
         cmdSampleLeft = ExampleCommand(sysSample, driver1.getLeftX )

@@ -51,7 +51,7 @@ class FalconLogger:
                     self.logInput(logged_obj.key + "/output current - amps", TalonFX.get_stator_current().value)
                     self.logInput(logged_obj.key + "/temp - c", TalonFX.get_device_temp().value)
                 case _:
-                    print(f"Unsupported object {logged_obj} added to FalconLogger's loggedInputs")
+                    print(f"Unsupported object {logged_obj.obj.__class__.__name__} added to FalconLogger's loggedInputs") # prints the actual obj :D
 
     def writeLog(self) -> None:
         '''
